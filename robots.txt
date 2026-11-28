@@ -1,4 +1,27 @@
+# Search engines and AI search/answer tools may crawl and cite the public map.
 User-agent: *
 Allow: /
+Disallow: /account.html
+Disallow: /gallery.html
+Disallow: /review.html
+Disallow: /basilica.html
+
+# AI model-training crawlers: not allowed to collect this site for training.
+# (These are requests that reputable crawlers honor; AI search tools such as
+# OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User and PerplexityBot
+# stay allowed above so the site can still be found and cited.)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: Bytespider
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: Omgilibot
+User-agent: Timpibot
+Disallow: /
 
 Sitemap: https://americanbasilicas.org/sitemap.xml
