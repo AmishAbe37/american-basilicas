@@ -14,5 +14,5 @@ window.AB_CONFIG = {
   supabaseAnonKey: "sb_publishable_pMFfNsomIgvA5dG3Y7g9pg_8Imr1gEn",
   subscribeUrl: "https://buymeacoffee.com/americanbasilicas/membership",
   googleClientId: "",
-  turnstileSiteKey: ""
+  turnstileSiteKey: "0x4AAAAAAGXaDJ-U_OqjnbYZ"
 };
