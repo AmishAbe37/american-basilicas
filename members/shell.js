@@ -112,9 +112,12 @@
       '<p class="hint">No password needed. New here? The same link creates your account.</p></form>' +
       '<form data-f2 hidden><p style="margin:0 0 10px">We sent a sign-in link to <b data-to></b>. Open it on this device, or type the 6-digit code from the email:</p>' +
       '<label class="fld" for="sic">Code</label><input id="sic" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" style="max-width:180px;letter-spacing:.3em">' +
-      '<div class="btnrow" style="margin-top:12px"><button class="btn solid" type="submit">Sign in</button><button class="btn small" type="button" data-back>Use a different email</button></div></form>' +
+      '<div class="btnrow" style="margin-top:12px"><button class="btn solid" type="submit">Sign in</button><button class="btn small" type="button" data-back>Send a new link or use a different email</button></div>' +
+      '<p class="hint">The email can take a minute to arrive. Not in your inbox? Check your Spam or Promotions folder. ' +
+      "Reading your email on a different phone or computer? Type the 6-digit code here instead of opening the link.</p></form>" +
       '<p class="msg" role="status"></p>' +
-      '<p class="hint" style="margin:14px 0 0">What we keep and who can see it: <a href="' + AB.page("privacy.html") + '">Privacy policy</a></p></div>';
+      '<p class="hint help">Need a hand? Email <a href="mailto:hello@americanbasilicas.org">hello@americanbasilicas.org</a> and we’ll help you sign in.</p>' +
+      '<p class="hint" style="margin:10px 0 0">What we keep and who can see it: <a href="' + AB.page("privacy.html") + '">Privacy policy</a></p></div>';
     const f1 = el.querySelector("[data-f1]"), f2 = el.querySelector("[data-f2]"), msg = el.querySelector(".msg"), email = el.querySelector("#sie");
     const say = (t, cls) => { msg.className = "msg " + (cls || ""); msg.textContent = t || ""; };
     const busy = (form, on) => form.querySelectorAll("button").forEach((b) => (b.disabled = on));
