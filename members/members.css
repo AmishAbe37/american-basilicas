@@ -239,3 +239,40 @@ footer.mf{max-width:1300px;margin:20px auto 0;padding:14px 22px 30px;border-top:
 .bfacts li{position:relative;padding:0 0 12px 34px;margin:0 0 12px;border-bottom:1px dotted #ded1b2;font-size:15px;line-height:1.5;counter-increment:bf}
 .bfacts li:last-child{border-bottom:0;margin-bottom:4px}
 .bfacts li::before{content:counter(bf);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:800;line-height:22px;text-align:center}
+
+/* ---------- Easier reading and tapping (Dec 2026) ----------
+   Member pages are used by older pilgrims as much as by younger explorers: bigger text, 44px tap targets,
+   same look. Overrides the sizes above; colours and layout are unchanged. */
+body{font-size:17px}
+nav.mnav .in{font-size:14px}
+nav.mnav a{display:inline-flex;align-items:center;min-height:44px;padding:0}
+nav.mnav .who{font-size:15px}
+nav.mnav .who a{display:inline-flex;align-items:center;min-height:44px}
+.kicker{font-size:12px}
+.panel-bar .tag{font-size:12px}
+.stat span{font-size:13px}
+.st h3{font-size:16px}
+.st h3 small{font-size:13px}
+.st li{font-size:16px;align-items:center;min-height:48px;padding:6px 0}
+.st li input{width:26px;height:26px;margin:0}
+.st li .nm a{display:block;padding:6px 0}
+.st li .dt,.st li .cam{font-size:14px}
+.visit .sub,.order .meta,.near .nm span{font-size:15px}
+.order li{font-size:15px}
+.amenu a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;padding:0 16px;border-radius:22px}
+.glegend{font-size:14px}
+.glist li a{font-size:16px;padding:12px 0}
+.gl-c{font-size:14px}
+.gtabs button{font-size:13px;min-height:48px}
+.gsort{font-size:14px}
+.gsort button{font-size:15px;min-height:44px;padding:0 16px;border-radius:22px}
+.gph-meta > span{font-size:14px}
+.gph-meta b{font-size:14px!important}
+.gph-cap{font-size:15px}
+.rv header,.qa > header,.qa-a > header{font-size:15px}
+.qa-f{font-size:14px}
+.lnk{font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.gzoom button{width:44px;height:44px}
+.bphoto figcaption{font-size:13px}
+footer.mf{font-size:14px}
+.tbl table{font-size:15px}
