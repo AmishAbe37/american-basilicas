@@ -54,8 +54,10 @@
   });
 
   const here = () => location.origin + location.pathname;
-  AB.sendLink = (email, redirect) =>
-    sb.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: redirect || here(), shouldCreateUser: true } });
+  // Cloudflare Turnstile bot check on email sign-in; when its site key is set, Supabase requires the token
+  AB.TURNSTILE_KEY = String(C.turnstileSiteKey || "").trim();
+  AB.sendLink = (email, redirect, captchaToken) =>
+    sb.auth.signInWithOtp({ email: email.trim(), options: Object.assign({ emailRedirectTo: redirect || here(), shouldCreateUser: true }, captchaToken ? { captchaToken } : {}) });
   AB.verifyCode = (email, code) => sb.auth.verifyOtp({ email: email.trim(), token: code.replace(/\D/g, ""), type: "email" });
   AB.google = (redirect) => sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: redirect || here() } });
   // Google's own button (Google Identity Services) hands back a signed ID token; Supabase checks it with the raw nonce

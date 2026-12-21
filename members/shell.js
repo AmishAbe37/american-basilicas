@@ -85,6 +85,18 @@
     alt.querySelector("a").onclick = async (e) => { e.preventDefault(); say(""); const { error } = await AB.google(); if (error) say(error.message, "err"); };
   }
 
+  // load Cloudflare Turnstile once, then run fn
+  let tsLoading = null;
+  function turnstile(fn) {
+    if (window.turnstile) return fn();
+    if (!tsLoading) tsLoading = new Promise((ok, fail) => {
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.async = true;
+      s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+    });
+    tsLoading.then(fn, () => console.warn("bot check unavailable"));
+  }
+
   AB.signinForm = function (el, { lead } = {}) {
     el.innerHTML =
       '<div class="signin"><h3>Sign in or create your account</h3>' +
@@ -95,6 +107,7 @@
       '<button class="btn gbtn" data-g type="button"' + (AB.GOOGLE_CLIENT_ID ? " hidden" : "") + ">" + GOOGLE + "Continue with Google</button>" +
       '<div class="or">or</div>' +
       '<form data-f1><label class="fld" for="sie">Email</label><input id="sie" type="email" autocomplete="email" required placeholder="you@example.com">' +
+      (AB.TURNSTILE_KEY ? '<div class="ts" data-ts style="margin-top:12px"></div>' : "") +
       '<div class="btnrow" style="margin-top:12px"><button class="btn solid" type="submit">Email me a sign-in link</button></div>' +
       '<p class="hint">No password needed. New here? The same link creates your account.</p></form>' +
       '<form data-f2 hidden><p style="margin:0 0 10px">We sent a sign-in link to <b data-to></b>. Open it on this device, or type the 6-digit code from the email:</p>' +
@@ -107,10 +120,22 @@
     const busy = (form, on) => form.querySelectorAll("button").forEach((b) => (b.disabled = on));
     el.querySelector("[data-g]").onclick = async () => { say(""); const { error } = await AB.google(); if (error) say(error.message, "err"); };
     if (AB.GOOGLE_CLIENT_ID) googleButton(el, say);
+    // bot check: Turnstile usually passes without the visitor doing anything; tokens are single-use
+    let tsToken = "", tsId = null;
+    const tsBox = el.querySelector("[data-ts]");
+    if (tsBox) turnstile(() => {
+      tsId = window.turnstile.render(tsBox, {
+        sitekey: AB.TURNSTILE_KEY, appearance: "interaction-only", action: "signin",
+        callback: (t) => { tsToken = t; }, "expired-callback": () => { tsToken = ""; }, "error-callback": () => { tsToken = ""; }
+      });
+    });
     f1.onsubmit = async (e) => {
-      e.preventDefault(); say(""); busy(f1, true);
-      const { error } = await AB.sendLink(email.value);
+      e.preventDefault(); say("");
+      if (tsBox && !tsToken) return say("One moment while we check this browser, then try again.", "err");
+      busy(f1, true);
+      const { error } = await AB.sendLink(email.value, undefined, tsToken || undefined);
       busy(f1, false);
+      if (tsBox && window.turnstile && tsId !== null) { tsToken = ""; window.turnstile.reset(tsId); }
       if (error) return say(/rate|seconds/i.test(error.message) ? "Please wait a minute before asking for another link." : error.message, "err");
       f2.querySelector("[data-to]").textContent = email.value.trim(); f1.hidden = true; f2.hidden = false; f2.querySelector("input").focus();
     };

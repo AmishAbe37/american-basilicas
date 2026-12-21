@@ -60,8 +60,6 @@ create table if not exists public.profiles (
 );
 alter table public.profiles add column if not exists welcomed_at timestamptz;
 alter table public.profiles enable row level security;
-drop policy if exists "members see member names" on public.profiles;
-create policy "members see member names" on public.profiles for select to authenticated using (true);
 drop policy if exists "members rename themselves" on public.profiles;
 create policy "members rename themselves" on public.profiles for update to authenticated
   using (id = auth.uid()) with check (id = auth.uid());
@@ -123,6 +121,12 @@ create or replace function public.has_gallery_access() returns boolean
 language sql stable security definer set search_path = public as $$
   select coalesce((select m.access from public.membership() m), false);
 $$;
+drop policy if exists "members see member names" on public.profiles;
+drop policy if exists "member names for gallery members" on public.profiles;
+-- display names: your own, plus everyone's for members with gallery access (they appear beside shared posts) and admins
+create policy "member names for gallery members" on public.profiles for select to authenticated
+  using (id = auth.uid() or (select public.has_gallery_access()) or (select public.is_admin()));
+
 create or replace function public.mark_welcomed() returns void
 language sql security definer set search_path = public as $$
   update public.profiles set welcomed_at = now() where id = auth.uid() and welcomed_at is null;
