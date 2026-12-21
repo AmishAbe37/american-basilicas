@@ -35,6 +35,7 @@
       '<button class="btn small" type="button" data-rm>Remove</button></div>' +
       '<label class="fld" for="' + uid + 'n" style="margin-top:12px">Private note</label>' +
       '<textarea id="' + uid + 'n" maxlength="2000" placeholder="Who you went with, Mass times, what to see next time… only you can see this.">' + E(v.note || "") + "</textarea>" +
+      '<div class="btnrow" style="margin-top:8px"><button class="btn small" type="button" data-savenote>Save note</button></div>' +
       '<div class="vb-ph"><div class="vb-phh"><b>Your photos</b>' +
       '<label class="btn small solid vb-up">Add photos<input type="file" accept="image/*" multiple hidden></label></div>' +
       '<p class="hint">Photos are resized and their location data is removed before upload. They appear here right away, and in the members’ gallery once approved.</p>' +
@@ -48,12 +49,18 @@
       try { await AB.saveVisit(b.id, { visited_on: date.value || null }); say("Date saved.", "ok"); changed(); }
       catch (e) { say(e.message, "err"); }
     };
-    let last = note.value;
-    note.onblur = async () => {
+    // the note saves when the member taps Save, leaves the box, or pauses typing for 2 seconds
+    let last = note.value, pause = null;
+    const saveNote = async () => {
+      clearTimeout(pause);
       if (note.value === last) return;
-      try { await AB.saveVisit(b.id, { note: note.value.trim() || null }); last = note.value; say("Note saved.", "ok"); }
-      catch (e) { say(e.message, "err"); }
+      const val = note.value;
+      try { await AB.saveVisit(b.id, { note: val.trim() || null }); last = val; say("Note saved.", "ok"); }
+      catch (e) { say("Your note didn’t save. Check your connection and tap Save note again.", "err"); }
     };
+    note.onblur = saveNote;
+    note.oninput = () => { clearTimeout(pause); pause = setTimeout(saveNote, 2000); };
+    el.querySelector("[data-savenote]").onclick = saveNote;
     el.querySelector("[data-rm]").onclick = async () => {
       const n = (await AB.myPhotos(b.id)).length;
       if (!confirm("Remove " + b.name + " from your visited list?" + (n ? "\n\nThis also deletes your " + n + " photo" + (n > 1 ? "s" : "") + " from this visit." : ""))) return;

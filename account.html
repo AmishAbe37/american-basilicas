@@ -105,7 +105,10 @@
     const id = cb.dataset.id, b = BY[id];
     cb.disabled = true;
     try {
-      if (cb.checked) { await AB.saveVisit(id, { visited_on: AB.today() }); openVisit(id, false); }
+      if (cb.checked) {
+        await AB.saveVisit(id, { visited_on: AB.today() }); openVisit(id, true);
+        AB.toast("Checked off " + b.name + ". Add the date and your photos below.");
+      }
       else {
         const n = (await AB.myPhotos(id)).length;
         if (n && !confirm("Remove " + b.name + " from your visited list?\n\nThis also deletes your " + n + " photo" + (n > 1 ? "s" : "") + " from this visit.")) { cb.checked = true; cb.disabled = false; return; }
@@ -113,7 +116,7 @@
         if (sel === id) openVisit(id, false);
       }
       await drawList();
-    } catch (e) { cb.checked = !cb.checked; cb.disabled = false; alert(e.message); }
+    } catch (e) { cb.checked = !cb.checked; cb.disabled = false; AB.toast("That didn’t save. Check your connection and try again."); }
   }
 
   function openVisit(id, scroll) {
