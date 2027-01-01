@@ -37,7 +37,7 @@
 
   const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.8c-.5-1.5-.8-3.1-.8-4.8s.3-3.3.8-4.8l-7.8-6C1 16.5 0 20.1 0 24s1 7.5 2.7 10.8l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 
-  /* Sign-in card: email link (with a 6-digit code as a fallback) or Google. */
+  /* Sign-in card: email link (with a one-time code as a fallback) or Google. */
   /* ---------- Google's own sign-in button (only when googleClientId is set in config.js) ----------
      The sign-in happens on this site, so Google's screen names americanbasilicas.org rather than the Supabase
      address. Google's script loads only when a sign-in card is on screen. If it can't load or doesn't draw its
@@ -110,11 +110,11 @@
       (AB.TURNSTILE_KEY ? '<div class="ts" data-ts style="margin-top:12px"></div>' : "") +
       '<div class="btnrow" style="margin-top:12px"><button class="btn solid" type="submit">Email me a sign-in link</button></div>' +
       '<p class="hint">No password needed. New here? The same link creates your account.</p></form>' +
-      '<form data-f2 hidden><p style="margin:0 0 10px">We sent a sign-in link to <b data-to></b>. Open it on this device, or type the 6-digit code from the email:</p>' +
+      '<form data-f2 hidden><p style="margin:0 0 10px">We sent a sign-in link to <b data-to></b>. Open it on this device, or type the code from the email:</p>' +
       '<label class="fld" for="sic">Code</label><input id="sic" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" style="max-width:180px;letter-spacing:.3em">' +
       '<div class="btnrow" style="margin-top:12px"><button class="btn solid" type="submit">Sign in</button><button class="btn small" type="button" data-back>Send a new link or use a different email</button></div>' +
       '<p class="hint">The email can take a minute to arrive. Not in your inbox? Check your Spam or Promotions folder. ' +
-      "Reading your email on a different phone or computer? Type the 6-digit code here instead of opening the link.</p></form>" +
+      "Reading your email on a different phone or computer? Type the code from the email here instead of opening the link.</p></form>" +
       '<p class="msg" role="status"></p>' +
       '<p class="hint help">Need a hand? Email <a href="mailto:hello@americanbasilicas.org">hello@americanbasilicas.org</a> and we’ll help you sign in.</p>' +
       '<p class="hint" style="margin:10px 0 0">What we keep and who can see it: <a href="' + AB.page("privacy.html") + '">Privacy policy</a></p></div>';
